@@ -19,7 +19,7 @@
 
 [**Paper (PDF)**](paper/NASA_Gateway_Traceability_Gap_Research_Paper_v1.0.0.pdf) ·
 [Paper (MD)](paper/NASA_Gateway_Safety_Assurance_and_Formal_Verification.md) ·
-[Website](https://nasa-gateway.netlify.app) ·
+[Website (primary)](https://gitdeeper16.github.io/NASA-GATEWAY/) · [Website (backup)](https://nasa-gateway.netlify.app/) ·
 [Zenodo](https://doi.org/10.5281/zenodo.24559255) ·
 [Figshare](https://doi.org/10.6084/m9.figshare.35136991) ·
 [GitHub](https://github.com/gitdeeper16/NASA-GATEWAY) ·
@@ -328,7 +328,8 @@ Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 |---|---|
 | Email | gitdeeper@gmail.com |
 | ORCID | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) |
-| Website | [nasa-gateway.netlify.app](https://nasa-gateway.netlify.app) |
+| Website (primary) | [gitdeeper16.github.io/NASA-GATEWAY](https://gitdeeper16.github.io/NASA-GATEWAY/) |
+| Website (backup) | [nasa-gateway.netlify.app](https://nasa-gateway.netlify.app/) |
 | Zenodo | [10.5281/zenodo.24559255](https://doi.org/10.5281/zenodo.24559255) |
 | Figshare | [10.6084/m9.figshare.35136991](https://doi.org/10.6084/m9.figshare.35136991) |
 | OSF | [10.17605/OSF.IO/FN2QW](https://doi.org/10.17605/OSF.IO/FN2QW) |
