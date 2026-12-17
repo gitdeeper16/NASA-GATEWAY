@@ -1,0 +1,24 @@
+{
+  "name": "NASA-GATEWAY",
+  "title": "NASA Gateway — Safety Assurance & Formal Verification",
+  "subtitle": "A Traceability Gap in Public Documentation",
+  "version": "1.1.0",
+  "description": "A documentary analysis of safety-derived autonomy boundaries and formal verification mechanisms at the MSM–VSM interface in NASA Gateway autonomous systems. Phase II Independent Evidence Review complete.",
+  "author": "Samir Baladi",
+  "affiliation": "Ronin Institute / Rite of Renaissance",
+  "orcid": "0009-0003-8903-0029",
+  "email": "gitdeeper@gmail.com",
+  "license": "CC-BY-4.0",
+  "status": "Documentary analysis complete; Phase II Independent Evidence Review complete",
+  "decision": "Traceability chain not established in public documentation",
+  "dois": {
+    "zenodo": "10.5281/zenodo.24559255",
+    "figshare": "10.6084/m9.figshare.35136991"
+  },
+  "url": "https://nasa-gateway.netlify.app",
+  "repository": "https://github.com/gitdeeper16/NASA-GATEWAY",
+  "tests": "49/49 passed",
+  "words": 6829,
+  "figures": 6,
+  "phase_ii": "complete"
+}

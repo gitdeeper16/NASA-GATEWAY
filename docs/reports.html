@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports — NASA Gateway v1.1.0</title>
+    <meta name="description" content="Manuscript, verification records, and analytical outputs for NASA Gateway — Safety Assurance &amp; Formal Verification v1.1.0.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <style>
+        :root {
+            --bg-page: #F2F4F8;
+            --bg-cream: #FFFFFF;
+            --text-black: #111111;
+            --text-grey: #555555;
+            --accent-navy: #2C5F8D;
+            --accent-navy-light: #3A7AB0;
+            --accent-amber: #F4B400;
+            --accent-green: #4CAF50;
+            --accent-red: #E53935;
+            --border-light: #E0E0E0;
+            --footer-bg: #0A1628;
+            --footer-text: #FFFFFF;
+            --footer-link: #E8F4F8;
+            --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+            --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            --maxw: 840px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-page); color: var(--text-black); font-family: var(--serif); font-size: 18px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        a { color: var(--accent-navy); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+        a:hover { color: var(--accent-navy-light); border-bottom-color: var(--accent-navy-light); }
+
+        .navbar { border-bottom: 1px solid var(--border-light); background: var(--bg-cream); position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: var(--maxw); margin: 0 auto; padding: 1.15rem 1.5rem; display: flex; align-items: baseline; justify-content: space-between; }
+        .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--text-black); text-decoration: none; border: none; }
+        .logo span { color: var(--accent-navy); }
+        .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+        .nav-links a { font-family: var(--mono); font-size: 0.78rem; color: var(--text-grey); text-transform: uppercase; letter-spacing: 0.08em; border: none; }
+        .nav-links a:hover { color: var(--text-black); }
+        .nav-links a.active { color: var(--accent-navy); border-bottom: 2px solid var(--accent-navy); padding-bottom: 2px; }
+
+        main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        .hero { padding-bottom: 2.5rem; border-bottom: 1px solid var(--border-light); margin-bottom: 2.5rem; }
+        .hero .badge { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-grey); margin-bottom: 1.25rem; display: block; }
+        .hero h1 { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; color: var(--text-black); }
+        .hero .subtitle { font-style: italic; font-size: 1.15rem; color: var(--text-grey); margin-bottom: 1rem; }
+        .hero p { color: var(--text-grey); font-size: 1rem; }
+
+        section { margin-bottom: 2.5rem; }
+        section h3 { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-navy); margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border-light); }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-bottom: 1rem; background: var(--bg-cream); border: 1px solid var(--border-light); }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+        th { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ffffff; background: var(--accent-navy); }
+        tr:nth-child(even) { background: #EEF1F6; }
+
+        .pill { display: inline-block; font-family: var(--mono); font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 3px; border: 1px solid var(--border-light); background: var(--bg-cream); color: var(--text-grey); }
+        .pill.ok { color: var(--accent-green); border-color: #a5d6a7; background: #e8f5e9; }
+        .pill.warn { color: var(--accent-amber); border-color: #ffe0b2; background: #fff3e0; }
+        .pill.bad { color: var(--accent-red); border-color: #ffcdd2; background: #ffebee; }
+
+        .note { border-left: 4px solid var(--accent-amber); padding: 1rem; background: #FFF8E1; font-size: 0.95rem; color: var(--text-black); margin: 1.25rem 0; }
+        pre { background: var(--bg-cream); padding: 1rem 1.15rem; overflow-x: auto; margin: 1rem 0; font-family: var(--mono); font-size: 0.85rem; line-height: 1.65; border-left: 4px solid var(--accent-navy); color: var(--text-black); }
+
+        .footer { border-top: 2px solid var(--accent-amber); background: var(--footer-bg); color: var(--footer-text); padding: 2.5rem 1.5rem 1rem; margin-top: 3rem; }
+        .footer-container { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        .footer-brand h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.5rem; }
+        .footer-brand p { font-size: 0.9rem; color: var(--footer-link); }
+        .footer-section h3 { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #FFFFFF; margin-bottom: 0.75rem; }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section a { font-size: 0.9rem; color: var(--footer-link); border: none; }
+        .footer-section a:hover { color: #FFFFFF; border-bottom: 1px solid #FFFFFF; }
+        .footer-bottom { max-width: var(--maxw); margin: 0 auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2); font-family: var(--mono); font-size: 0.72rem; color: var(--footer-link); text-transform: uppercase; }
+
+        @media (max-width: 680px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 1.9rem; }
+            .footer-container { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🚀 <span>NASA Gateway</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html" class="active">Reports</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Reports · v1.1.0 · Documentary Analysis Complete · Phase II Review Complete · 49/49 Tests Passed</span>
+            <h1>📄 Reports</h1>
+            <p class="subtitle">Manuscript, verification records, Phase II review, and analytical outputs</p>
+            <p>Reports produced during the executed documentary analysis and the Phase II Independent Evidence Review. The manuscript, the analytical data, the verification results, and the Phase II consolidation are recorded below.</p>
+        </div>
+
+        <section>
+            <h3>Available Reports</h3>
+            <table>
+                <tr><th>Report</th><th>Type</th><th>Status</th></tr>
+                <tr><td>Manuscript (6,829 words)</td><td>Publication</td><td><span class="pill ok">Complete</span></td></tr>
+                <tr><td>Eight-step traceability analysis</td><td>Analysis</td><td><span class="pill ok">Complete (8 steps)</span></td></tr>
+                <tr><td>Evidence classification</td><td>Analysis</td><td><span class="pill ok">Complete (11 documents)</span></td></tr>
+                <tr><td>Requirement-to-property mapping</td><td>Analysis</td><td><span class="pill ok">Complete (8 requirements)</span></td></tr>
+                <tr><td>Automated Test Suite</td><td>Verification</td><td><span class="pill ok">49 / 49 passed</span></td></tr>
+                <tr><td>Metadata consistency check</td><td>Verification</td><td><span class="pill ok">Passed</span></td></tr>
+                <tr><td>Figure integrity check</td><td>Verification</td><td><span class="pill ok">Passed (6 figures)</span></td></tr>
+                <tr><td>Content integrity check</td><td>Verification</td><td><span class="pill ok">Passed</span></td></tr>
+                <tr><td>Phase II Consolidated Report</td><td>Review</td><td><span class="pill ok">Complete (v1.1.0)</span></td></tr>
+                <tr><td>Phase II-bis — baseline records</td><td>Review</td><td><span class="pill ok">Closed (30 rows)</span></td></tr>
+                <tr><td>Phase II-ter — cycle-level records</td><td>Review</td><td><span class="pill ok">Closed (600 rows, 780 log lines)</span></td></tr>
+                <tr><td>Phase II-quater — code reading (3 contradictions)</td><td>Review</td><td><span class="pill ok">Closed</span></td></tr>
+                <tr><td>Phase II-quinquies — code reading (remaining contradiction)</td><td>Review</td><td><span class="pill ok">Closed</span></td></tr>
+                <tr><td>RQ1 — Distribution of control responsibilities</td><td>Analysis</td><td><span class="pill ok">Answered</span></td></tr>
+                <tr><td>RQ2 — Safety requirements for autonomous hazard control</td><td>Analysis</td><td><span class="pill ok">Answered (L2-GW-0199)</span></td></tr>
+                <tr><td>RQ3 — Formal verification mechanisms</td><td>Analysis</td><td><span class="pill ok">Answered (AGC, R2U2, TLA+)</span></td></tr>
+                <tr><td>RQ4 — Complete traceability chain</td><td>Analysis</td><td><span class="pill warn">Not established in public docs</span></td></tr>
+                <tr><td>Central finding</td><td>Decision</td><td><span class="pill warn">Stated (scope-limited)</span></td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Manuscript — Summary</h3>
+            <pre>Title      : The Interface Between Safety Assurance and Formal Verification
+             in NASA Gateway Autonomous Systems:
+             A Traceability Gap in Public Documentation
+Version    : v1.1.0
+Date       : 2026-11-28
+Words      : ~6,829
+Sections   : 11 (+ 8 appendices)
+Figures    : 6
+Data files : 3 CSV (traceability, evidence, requirement-to-property)
+Tests      : 49 automated tests — all passed
+Status     : Documentary analysis complete (Phase I)
+             + Phase II Independent Evidence Review (v1.1.0)</pre>
+        </section>
+
+        <section>
+            <h3>Phase II — Consolidated Review Summary</h3>
+            <pre>Phase II-bis     : Baseline records (S1, S2, S5 × 5 seeds × 2 conditions)
+                   30 summary rows — CLOSED
+
+Phase II-ter     : Cycle-level records with real seed (random.Random(seed))
+                   600 JSONL rows, 780 log lines — CLOSED
+
+Phase II-quater  : Code reading to resolve three contradictions
+                   Resolved: 1 (escalation_requested_at), 3 (local_recovery_failures)
+                   Partial: 2 (safe_mode) — CLOSED
+
+Phase II-quinquies : Code reading to resolve remaining contradiction
+                   Resolved: 2 (safe_mode) — CLOSED
+
+Code modification : None
+A.3               : NOT OPENED
+Pilot/Confirmatory: Not authorized</pre>
+        </section>
+
+        <section>
+            <h3>Phase II — Three Resolved Contradictions</h3>
+            <table>
+                <tr><th>#</th><th>Contradiction</th><th>Resolution</th><th>Location</th></tr>
+                <tr><td>1</td><td><code>escalation_requested_at</code> never populated in Phase II-ter records</td><td>Defect in <code>_trace_scenario.py</code> (omits <code>state.escalation_requested_at = cycle</code>); engine <code>model/engine.py</code> is correct</td><td><code>_trace_scenario.py:74-77</code><br><code>model/engine.py:437-438</code></td></tr>
+                <tr><td>2</td><td><code>safe=1</code> in S5 without <code>decision=safe_mode</code> in Phase II-ter</td><td><code>safe=1</code> is correct; <code>run_scenario</code> produces it via R5/R5c. <code>_trace_scenario.py</code> uses a different <code>RuleView</code> and does not reproduce it</td><td><code>model/rules.py:74,133</code><br><code>_trace_phase2.py:26</code></td></tr>
+                <tr><td>3</td><td><code>local_recovery_failures=0</code> while C2 remains unhealthy</td><td><code>_execute_local_action</code> contains only <code>pass</code> — no healing, no failure record. <code>local_recovery_failures</code> increments only on <code>local_recovery_failure</code> injection</td><td><code>model/engine.py:137,306-320</code></td></tr>
+            </table>
+            <div class="note">
+                <strong>Seed invariance established:</strong> S1/S2/S5 are deterministic in fault injection. <code>_apply_primary_fault</code> does not use <code>rng</code> in <code>component_failure</code> and <code>shared_resource_failure</code> branches. Seed variance is structurally impossible in these scenarios. This explains why all five seeds produced identical results in Phase II-bis, <em>without</em> invoking <code>0xA5A5</code> as an explanation.
+            </div>
+        </section>
+
+        <section>
+            <h3>Verification Report — Summary</h3>
+            <pre>Test suite   : tests/run_all.sh
+Files        : test_structure.sh (22), test_metadata.sh (5),
+               test_data.sh (4), test_figures.sh (8),
+               test_content.sh (10)
+Total        : 49 / 49 passed
+Outcome      : All checks passed
+
+Key checks   :
+  - Required root files present
+  - Required directories present
+  - DOI 10.5281/zenodo.24559255 present in metadata
+  - Figshare DOI 10.6084/m9.figshare.35136991 present
+  - GitHub user gitdeeper16 present; no legacy gitdeeper15
+  - No forbidden strings outside tests/
+  - Critical requirement IDs present (L2-GW-0199, R2U2, AGC)
+  - No positive overstatement claims
+  - Key concepts present in manuscript (traceability, VSM, MSM,
+    safety assurance, formal verification)
+  - All 6 figures present and referenced in provenance doc
+
+Reference    : tests/run_all.sh, docs/methodology_notes.md</pre>
+        </section>
+
+        <section>
+            <h3>Falsification Framework — Results</h3>
+            <pre>RQ1 (Distribution of control)         : DOCUMENTED
+RQ2 (Safety requirements)             : DOCUMENTED (L2-GW-0199)
+RQ3 (Formal verification mechanisms)  : DOCUMENTED (AGC, R2U2, TLA+)
+RQ4 (Complete traceability chain)     : NOT ESTABLISHED IN PUBLIC DOCS
+
+Phase II (v1.1.0)                     : DOCUMENTARY REVIEW COMPLETE
+  - Contradiction 1                   : RESOLVED
+  - Contradiction 2                   : RESOLVED
+  - Contradiction 3                   : RESOLVED
+  - Seed invariance                   : ESTABLISHED
+  - Code modification                 : NONE
+
+Caveats (recorded in Threats to Validity):
+  L1: Internal documents not publicly available
+  L2: Requirements vs. implementation gap
+  L3: Experimental evidence (MAST, risk-reduction) not operational
+  L4: Module-specific requirements (GLS-RQMT-001 → Logistics only)
+  L5: Incomplete public verification coverage
+  L6: Author-on-author reasoning; no independent review to date</pre>
+        </section>
+
+        <section>
+            <h3>Key Results — Summary</h3>
+            <table>
+                <tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+                <tr><td>Manuscript length</td><td>6,829 words</td><td>paper/</td></tr>
+                <tr><td>Figures</td><td>6 (Fig1–Fig6)</td><td>figures/</td></tr>
+                <tr><td>Analytical CSV files</td><td>3</td><td>data/</td></tr>
+                <tr><td>Key sources reviewed</td><td>11 (S1–S3, P1–P8)</td><td>Section 10</td></tr>
+                <tr><td>Traceability steps</td><td>8</td><td>data/traceability_matrix.csv</td></tr>
+                <tr><td>Evidence-classified documents</td><td>11</td><td>data/evidence_classification.csv</td></tr>
+                <tr><td>Mapped requirements</td><td>8</td><td>data/requirement_to_property.csv</td></tr>
+                <tr><td>Automated tests</td><td>49 / 49 passed</td><td>tests/run_all.sh</td></tr>
+                <tr><td>Phase II-bis records</td><td>30</td><td>phase2bis_experimental/phase2_all.log</td></tr>
+                <tr><td>Phase II-ter records</td><td>600 JSONL rows</td><td>phase2bis_experimental/phase2ter_trace.jsonl</td></tr>
+                <tr><td>Phase II contradictions resolved</td><td>3 / 3</td><td>PHASE_II_CONSOLIDATED_REPORT.md</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Published Paper</h3>
+            <table>
+                <tr><th>Version</th><th>Venue</th><th>DOI</th></tr>
+                <tr><td>v1.1.0</td><td>Zenodo</td><td><a href="https://doi.org/10.5281/zenodo.24559255">10.5281/zenodo.24559255</a></td></tr>
+                <tr><td>v1.1.0</td><td>Figshare</td><td><a href="https://doi.org/10.6084/m9.figshare.35136991">10.6084/m9.figshare.35136991</a></td></tr>
+                <tr><td>v1.1.0</td><td>GitHub</td><td><a href="https://github.com/gitdeeper16/NASA-GATEWAY">gitdeeper16/NASA-GATEWAY</a></td></tr>
+                <tr><td>v1.1.0</td><td>Project Website</td><td><a href="https://nasa-gateway.netlify.app">nasa-gateway.netlify.app</a></td></tr>
+            </table>
+            <div class="note">
+                <strong>This study does not propose a new architecture.</strong> It treats publicly documented Gateway mechanisms as objects whose <em>traceability</em> is audited. No new mechanism is proposed; the question is documentary traceability, not system capability or design quality.
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>NASA Gateway</h3>
+                <p>Safety Assurance &amp; Formal Verification. A documentary analysis of the MSM–VSM interface; the finding concerns public documentation, not implementation.</p>
+                <p style="margin-top:1rem;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em">Version 1.1.0 · November 2026</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper16/NASA-GATEWAY">GitHub</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper16/NASA-GATEWAY">GitLab</a></li>
+                    <li><a href="https://gitea.com/gitdeeper16/NASA-GATEWAY">Gitea</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper16/NASA-GATEWAY">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper16/NASA-GATEWAY">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://doi.org/10.5281/zenodo.24559255">Zenodo DOI (v1.1.0)</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.35136991">Figshare DOI</a></li>
+                    <li><a href="https://nasa-gateway.netlify.app">Project Website</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NASA Gateway | Samir Baladi | CC-BY-4.0</p>
+        </div>
+    </footer>
+</body>
+</html>

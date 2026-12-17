@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Gateway — Safety Assurance &amp; Formal Verification</title>
+    <meta name="description" content="A documentary analysis of safety-derived autonomy boundaries and formal verification mechanisms at the MSM–VSM interface in NASA Gateway autonomous systems.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <style>
+        :root {
+            --bg-page: #F2F4F8;
+            --bg-cream: #FFFFFF;
+            --text-black: #111111;
+            --text-grey: #555555;
+            --accent-navy: #2C5F8D;
+            --accent-navy-light: #3A7AB0;
+            --accent-amber: #F4B400;
+            --accent-green: #4CAF50;
+            --accent-red: #E53935;
+            --border-light: #E0E0E0;
+            --footer-bg: #0A1628;
+            --footer-text: #FFFFFF;
+            --footer-link: #E8F4F8;
+            --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+            --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            --maxw: 840px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-page); color: var(--text-black); font-family: var(--serif); font-size: 18px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        a { color: var(--accent-navy); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+        a:hover { color: var(--accent-navy-light); border-bottom-color: var(--accent-navy-light); }
+
+        .navbar { border-bottom: 1px solid var(--border-light); background: var(--bg-cream); position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: var(--maxw); margin: 0 auto; padding: 1.15rem 1.5rem; display: flex; align-items: baseline; justify-content: space-between; }
+        .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--text-black); text-decoration: none; border: none; }
+        .logo span { color: var(--accent-navy); }
+        .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+        .nav-links a { font-family: var(--mono); font-size: 0.78rem; color: var(--text-grey); text-transform: uppercase; letter-spacing: 0.08em; border: none; }
+        .nav-links a:hover { color: var(--text-black); }
+        .nav-links a.active { color: var(--accent-navy); border-bottom: 2px solid var(--accent-navy); padding-bottom: 2px; }
+
+        main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        .hero { padding-bottom: 2.5rem; border-bottom: 1px solid var(--border-light); margin-bottom: 2.5rem; position: relative; }
+        .hero::before { content: ""; position: absolute; top: -3rem; left: 0; right: 0; height: 4px; background: var(--accent-navy); }
+        .hero .badge { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-grey); margin-bottom: 1.25rem; display: block; }
+        .hero h1 { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; color: var(--text-black); }
+        .hero .subtitle { font-style: italic; font-size: 1.15rem; color: var(--text-grey); margin-bottom: 1rem; }
+        .hero p { color: var(--text-grey); font-size: 1rem; }
+
+        section { margin-bottom: 2.5rem; }
+        section h3 { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-navy); margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border-light); }
+        p { margin-bottom: 1rem; }
+        blockquote { border-left: 4px solid var(--accent-navy); padding: 1rem; margin: 1.25rem 0; background: var(--bg-cream); font-style: italic; color: var(--text-black); }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-bottom: 1rem; background: var(--bg-cream); border: 1px solid var(--border-light); }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+        th { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ffffff; background: var(--accent-navy); }
+        tr:nth-child(even) { background: #EEF1F6; }
+
+        ul { padding-inline-start: 1.4rem; margin-bottom: 1rem; }
+        li { margin: 0.3rem 0; }
+
+        .note { border-left: 4px solid var(--accent-amber); padding: 1rem; background: #FFF8E1; font-size: 0.95rem; color: var(--text-black); margin: 1.25rem 0; }
+        .pill { display: inline-block; font-family: var(--mono); font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 3px; border: 1px solid var(--border-light); background: var(--bg-cream); color: var(--text-grey); }
+        .pill.ok { color: var(--accent-green); border-color: #a5d6a7; background: #e8f5e9; }
+        .pill.warn { color: var(--accent-amber); border-color: #ffe0b2; background: #fff3e0; }
+        .pill.bad { color: var(--accent-red); border-color: #ffcdd2; background: #ffebee; }
+
+        .figure-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 1.5rem 0; }
+        .figure-grid img { width: 100%; height: auto; border: 1px solid var(--border-light); background: var(--bg-cream); }
+        .figure-grid .caption { font-size: 0.8rem; color: var(--text-grey); margin-top: 0.5rem; line-height: 1.4; }
+
+        .footer { border-top: 2px solid var(--accent-amber); background: var(--footer-bg); color: var(--footer-text); padding: 2.5rem 1.5rem 1rem; margin-top: 3rem; }
+        .footer-container { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        .footer-brand h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.5rem; }
+        .footer-brand p { font-size: 0.9rem; color: var(--footer-link); }
+        .footer-section h3 { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #FFFFFF; margin-bottom: 0.75rem; }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section a { font-size: 0.9rem; color: var(--footer-link); border: none; }
+        .footer-section a:hover { color: #FFFFFF; border-bottom: 1px solid #FFFFFF; }
+        .footer-bottom { max-width: var(--maxw); margin: 0 auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2); font-family: var(--mono); font-size: 0.72rem; color: var(--footer-link); text-transform: uppercase; }
+
+        @media (max-width: 680px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 1.9rem; }
+            .footer-container { grid-template-columns: 1fr; gap: 1.5rem; }
+            .figure-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🚀 <span>NASA Gateway</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Documentary Analysis · v1.1.0 · 6,829 words · 6 figures · 49/49 tests passed · Phase II review complete</span>
+            <a href="https://doi.org/10.6084/m9.figshare.35136991" style="display:inline-block;margin-top:0.5rem;font-family:var(--mono);font-size:0.72rem;color:var(--accent-navy);border:1px solid var(--accent-navy);padding:0.25rem 0.6rem;border-radius:3px;">📄 Read on Figshare</a>
+            <h1>NASA Gateway</h1>
+            <p class="subtitle">Safety Assurance &amp; Formal Verification</p>
+            <p><em>A Traceability Gap in Public Documentation — safety-derived autonomy boundaries and formal verification mechanisms at the MSM–VSM interface.</em></p>
+        </div>
+
+        <section>
+            <h3>Status of this Repository</h3>
+            <blockquote>
+                <strong>Status: Documentary analysis complete. Phase II Independent Evidence Review complete.</strong> The manuscript (~6,829 words) identifies a traceability gap in public documentation at the MSM–VSM interface.
+                <br><br>
+                <strong>Phase II review (v1.1.0):</strong> Four sub-phases (II-bis, II-ter, II-quater, II-quinquies) produced 30 baseline records, 600 cycle-level records, and resolved three contradictions in the experimental pipeline without modifying any code.
+                <br><br>
+                <strong>Scope caveat:</strong> This finding concerns <em>public documentation only</em>. It does not claim that mechanisms are absent from implementation.
+            </blockquote>
+            <p><em>"The finding concerns the visibility of the trace, not the integrity of the system."</em></p>
+        </section>
+
+        <section>
+            <h3>Overview</h3>
+            <p><strong>NASA Gateway — Safety Assurance &amp; Formal Verification</strong> is a documentary study examining whether safety-derived boundaries of local autonomy can be traced to formally verifiable decision and escalation rules at the interface between Module System Managers (MSMs) and the Vehicle System Manager (VSM) in NASA Gateway.</p>
+            <p><strong>This study does not propose a new architecture.</strong> It treats publicly documented Gateway mechanisms as objects whose <em>traceability</em> is audited.</p>
+            <p>The study identifies two independently documented pathways: a <strong>safety-assurance pathway</strong> (hazard analysis → safety requirements → autonomous functions → authority boundaries) and a <strong>formal-verification pathway</strong> (software requirements → AGC contracts → formal models → runtime verification via R2U2).</p>
+            <p>Archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.24559255">10.5281/zenodo.24559255</a>, mirrored on Figshare: <a href="https://doi.org/10.6084/m9.figshare.35136991">10.6084/m9.figshare.35136991</a>, source on GitHub: <a href="https://github.com/gitdeeper16/NASA-GATEWAY">gitdeeper16/NASA-GATEWAY</a>.</p>
+        </section>
+
+        <section>
+            <h3>Phase II Independent Evidence Review</h3>
+            <p>Version 1.1.0 adds a four-phase independent review of the experimental pipeline. The review was conducted under signed mandates and did not modify any project code.</p>
+            <table>
+                <tr><th>Phase</th><th>Scope</th><th>Output</th><th>Status</th></tr>
+                <tr><td>II-bis</td><td>Baseline records (S1, S2, S5 × 5 seeds × 2 conditions)</td><td>30 summary rows</td><td><span class="pill ok">Closed</span></td></tr>
+                <tr><td>II-ter</td><td>Cycle-level records with real seed</td><td>600 JSONL rows, 780 log lines</td><td><span class="pill ok">Closed</span></td></tr>
+                <tr><td>II-quater</td><td>Code reading — three contradictions</td><td>Resolved 1, 3; partial 2</td><td><span class="pill ok">Closed</span></td></tr>
+                <tr><td>II-quinquies</td><td>Code reading — remaining contradiction</td><td>Resolved 2</td><td><span class="pill ok">Closed</span></td></tr>
+            </table>
+            <div class="note">
+                <strong>Three contradictions resolved:</strong>
+                <ul style="margin-top:0.5rem;margin-bottom:0;">
+                    <li><strong>Contradiction 1:</strong> <code>escalation_requested_at</code> is never populated in <code>_trace_scenario.py</code> (monitoring script defect, not engine).</li>
+                    <li><strong>Contradiction 2:</strong> <code>safe=1</code> in S5 is correct; <code>run_scenario</code> produces it via rule R5/R5c. <code>_trace_scenario.py</code> does not reproduce it due to a different <code>RuleView</code>.</li>
+                    <li><strong>Contradiction 3:</strong> <code>local_recovery_failures=0</code> while C2 remains unhealthy is consistent with <code>_execute_local_action</code> (contains only <code>pass</code>, no failure record).</li>
+                </ul>
+                <p style="margin-top:0.75rem;margin-bottom:0;"><strong>Seed invariance:</strong> S1/S2/S5 are deterministic in fault injection. Seed variance is structurally impossible in these scenarios.</p>
+            </div>
+        </section>
+
+        <section>
+            <h3>Central Question</h3>
+            <blockquote>
+                How are safety-derived boundaries of local autonomy translated into formally verifiable decision and escalation rules at the interface between Module System Managers (MSMs) and the Vehicle System Manager (VSM) in NASA Gateway?
+            </blockquote>
+            <p><strong>Sub-question:</strong> Does the publicly available documentation establish a demonstrable requirement-to-decision-to-verification traceability relationship at the MSM–VSM interface?</p>
+            <table>
+                <tr><th>Component</th><th>Focus</th><th>Status</th></tr>
+                <tr><td>Safety-assurance pathway</td><td>Hazard analysis, controls, autonomy requirements</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>Formal-verification pathway</td><td>AGC contracts, model checking, R2U2</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>Traceability chain</td><td>Connection between the two pathways</td><td><span class="pill warn">Not established</span></td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Research Questions</h3>
+            <table>
+                <tr><th>ID</th><th>Question</th><th>Status</th></tr>
+                <tr><td>RQ1</td><td>How does Gateway distribute control responsibilities between MSM and VSM?</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>RQ2</td><td>What safety requirements establish the need for autonomous hazard control?</td><td><span class="pill ok">Documented (L2-GW-0199)</span></td></tr>
+                <tr><td>RQ3</td><td>What formal verification mechanisms are documented for Gateway autonomy?</td><td><span class="pill ok">Documented (AGC, R2U2, TLA+)</span></td></tr>
+                <tr><td>RQ4</td><td>Does public documentation establish a complete traceability chain?</td><td><span class="pill warn">Not established</span></td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Eight-Step Traceability Sequence</h3>
+            <p>The analysis applies an eight-step analytical sequence. A trace is counted as established only if consecutive steps are linked by the documents themselves.</p>
+            <table>
+                <tr><th>Step</th><th>Element</th><th>Status</th></tr>
+                <tr><td>1</td><td>Hazard identified</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>2</td><td>Safety requirement derived</td><td><span class="pill ok">Documented (L2-GW-0199)</span></td></tr>
+                <tr><td>3</td><td>Autonomous function allocated</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>4</td><td>Authority boundary defined</td><td><span class="pill warn">Partial</span></td></tr>
+                <tr><td>5</td><td>Decision/escalation rule specified</td><td><span class="pill bad">Not established</span></td></tr>
+                <tr><td>6</td><td>Formal property represented</td><td><span class="pill warn">Partial (AGC)</span></td></tr>
+                <tr><td>7</td><td>Verification evidence produced</td><td><span class="pill warn">Partial (R2U2, TLA+)</span></td></tr>
+                <tr><td>8</td><td>Operational response documented</td><td><span class="pill warn">Partial (FDIR)</span></td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Evidence Classification</h3>
+            <p>Six evidence categories are used throughout the analysis. No category stands in for another: a requirement does not prove implementation; an experiment does not prove deployment.</p>
+            <table>
+                <tr><th>Category</th><th>Purpose</th></tr>
+                <tr><td>Requirement</td><td>What the system is required to do</td></tr>
+                <tr><td>Architectural</td><td>Intended organization of responsibilities</td></tr>
+                <tr><td>Formal specification</td><td>Properties or contracts</td></tr>
+                <tr><td>Verification</td><td>Application of verification methods</td></tr>
+                <tr><td>Operational</td><td>Behavior in operational context</td></tr>
+                <tr><td>Experimental</td><td>Concept demonstration in research</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Key Findings</h3>
+            <table>
+                <tr><th>Finding</th><th>Status</th></tr>
+                <tr><td>Gateway distributes autonomy across MSM and VSM</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>Local autonomy is a formal safety obligation (L2-GW-0199)</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>Distributed fault management is described</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>AGC and R2U2 provide formal verification mechanisms</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>Contracts and Fault Management are complementary</td><td><span class="pill ok">Documented</span></td></tr>
+                <tr><td>Complete traceability chain from hazard to verification</td><td><span class="pill bad">Not established in public docs</span></td></tr>
+                <tr><td>Phase II experimental pipeline reviewed (v1.1.0)</td><td><span class="pill ok">Complete</span></td></tr>
+            </table>
+            <div class="note">
+                <strong>Note.</strong> "Not established in public documentation" is not the same as "absent from implementation." The manuscript maintains this distinction throughout.
+            </div>
+        </section>
+
+        <section>
+            <h3>What This Repository Does Not Claim</h3>
+            <ul>
+                <li>✖ That NASA lacks a traceability mechanism in implementation.</li>
+                <li>✖ That Gateway autonomy is unsafe or deficient.</li>
+                <li>✖ That the public documentation gap implies implementation failure.</li>
+                <li>✖ Any causal claim beyond the executed documentary analysis.</li>
+                <li>✖ A complete inventory of all internal NASA artifacts.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Threats to Validity</h3>
+            <table>
+                <tr><th>#</th><th>Threat</th><th>Description</th></tr>
+                <tr><td>L1</td><td>Access to internal documents</td><td>DSG-SPEC-VSM-003, MSM ICD, DSG-RQMT-011, DSG-RPT-001 not publicly available.</td></tr>
+                <tr><td>L2</td><td>Requirements vs. implementation</td><td>Requirements establish obligations, not implementations.</td></tr>
+                <tr><td>L3</td><td>Experimental evidence</td><td>MAST and risk-reduction are not operational Gateway.</td></tr>
+                <tr><td>L4</td><td>Module-specific requirements</td><td>GLS-RQMT-001 applies to Logistics Module only.</td></tr>
+                <tr><td>L5</td><td>Incomplete public verification coverage</td><td>Published AGC examples are not exhaustive.</td></tr>
+                <tr><td>L6</td><td>Author-on-author reasoning</td><td>No independent review to date.</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Figures</h3>
+            <div class="figure-grid">
+                <div><img src="assets/Fig1_Traceability_Chain_Gap.png" alt="Fig1"><div class="caption">Fig 1 — Traceability chain gap (Section 5.3)</div></div>
+                <div><img src="assets/Fig2_Two_Pathways_Interface.png" alt="Fig2"><div class="caption">Fig 2 — Two pathways interface (Section 5.1)</div></div>
+                <div><img src="assets/Fig3_MSM_VSM_Architecture.png" alt="Fig3"><div class="caption">Fig 3 — MSM–VSM architecture (Section 4.1)</div></div>
+                <div><img src="assets/Fig4_Evidence_Classification_Taxonomy.png" alt="Fig4"><div class="caption">Fig 4 — Evidence classification taxonomy (Section 3.4)</div></div>
+                <div><img src="assets/Fig5_Gateway_Lunar_Orbit.png" alt="Fig5"><div class="caption">Fig 5 — Gateway lunar orbit (Section 1)</div></div>
+                <div><img src="assets/Fig6_Assurance_Case_GSN_Structure.png" alt="Fig6"><div class="caption">Fig 6 — Assurance case GSN structure (Section 5.3)</div></div>
+            </div>
+        </section>
+
+        <section>
+            <h3>Citation</h3>
+            <p>Baladi, S. (2026). <em>The Interface Between Safety Assurance and Formal Verification in NASA Gateway Autonomous Systems: A Traceability Gap in Public Documentation</em> (Version 1.1.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.24559255">https://doi.org/10.5281/zenodo.24559255</a></p>
+            <p>Author: <a href="https://orcid.org/0009-0003-8903-0029">Samir Baladi</a> · Ronin Institute / Rite of Renaissance · License: CC-BY-4.0</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>NASA Gateway</h3>
+                <p>Safety Assurance &amp; Formal Verification. A documentary analysis of the MSM–VSM interface; the finding concerns public documentation, not implementation.</p>
+                <p style="margin-top:1rem;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em">Version 1.1.0 · November 2026</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper16/NASA-GATEWAY">GitHub</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper16/NASA-GATEWAY">GitLab</a></li>
+                    <li><a href="https://gitea.com/gitdeeper16/NASA-GATEWAY">Gitea</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper16/NASA-GATEWAY">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper16/NASA-GATEWAY">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://doi.org/10.5281/zenodo.24559255">Zenodo DOI (v1.1.0)</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.35136991">Figshare DOI</a></li>
+                    <li><a href="https://nasa-gateway.netlify.app">Project Website</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NASA Gateway | Samir Baladi | CC-BY-4.0</p>
+        </div>
+    </footer>
+</body>
+</html>
